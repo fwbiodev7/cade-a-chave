@@ -38,6 +38,8 @@ class HandleInertiaRequests extends Middleware
                 'success' => fn () => $request->session()->get('success'),
                 'error' => fn () => $request->session()->get('error'),
             ],
+            'rooms' => fn () => \App\Models\Room::where('is_active', true)->orderBy('number')->get(),
+            'timeSlots' => fn () => \App\Models\TimeSlot::where('is_active', true)->orderBy('period_number')->get(),
         ];
     }
 }

@@ -99,7 +99,7 @@ class DatabaseSeeder extends Seeder
             $rooms[$r['number']] = Room::updateOrCreate(['number' => $r['number']], $r);
         }
 
-        // 3. Seed 9 Time Slots (50 minutes each with morning, lunch, and afternoon intervals)
+        // 3. Seed 13 Time Slots (50 minutes each with morning, lunch, afternoon, and night intervals)
         $timeSlotsData = [
             ['period_number' => 1, 'label' => '1º Horário (07:00 - 07:50)', 'start_time' => '07:00:00', 'end_time' => '07:50:00', 'shift' => 'Manhã'],
             ['period_number' => 2, 'label' => '2º Horário (07:50 - 08:40)', 'start_time' => '07:50:00', 'end_time' => '08:40:00', 'shift' => 'Manhã'],
@@ -110,6 +110,10 @@ class DatabaseSeeder extends Seeder
             ['period_number' => 7, 'label' => '7º Horário (13:20 - 14:10)', 'start_time' => '13:20:00', 'end_time' => '14:10:00', 'shift' => 'Tarde'],
             ['period_number' => 8, 'label' => '8º Horário (14:10 - 15:00)', 'start_time' => '14:10:00', 'end_time' => '15:00:00', 'shift' => 'Tarde'],
             ['period_number' => 9, 'label' => '9º Horário (15:20 - 16:10)', 'start_time' => '15:20:00', 'end_time' => '16:10:00', 'shift' => 'Tarde'],
+            ['period_number' => 10, 'label' => '10º Horário (18:30 - 19:20)', 'start_time' => '18:30:00', 'end_time' => '19:20:00', 'shift' => 'Noite'],
+            ['period_number' => 11, 'label' => '11º Horário (19:20 - 20:10)', 'start_time' => '19:20:00', 'end_time' => '20:10:00', 'shift' => 'Noite'],
+            ['period_number' => 12, 'label' => '12º Horário (20:25 - 21:15)', 'start_time' => '20:25:00', 'end_time' => '21:15:00', 'shift' => 'Noite'],
+            ['period_number' => 13, 'label' => '13º Horário (21:15 - 22:05)', 'start_time' => '21:15:00', 'end_time' => '22:05:00', 'shift' => 'Noite'],
         ];
 
         $timeSlots = [];

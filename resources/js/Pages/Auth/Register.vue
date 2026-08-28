@@ -5,10 +5,12 @@ import InputLabel from '@/Components/InputLabel.vue';
 import PrimaryButton from '@/Components/PrimaryButton.vue';
 import TextInput from '@/Components/TextInput.vue';
 import { Head, Link, useForm } from '@inertiajs/vue3';
+import { User, Mail, Lock, Phone } from 'lucide-vue-next';
 
 const form = useForm({
     name: '',
     email: '',
+    phone: '',
     password: '',
     password_confirmation: '',
 });
@@ -22,90 +24,114 @@ const submit = () => {
 
 <template>
     <GuestLayout>
-        <Head title="Register" />
+        <Head title="Criar Conta" />
 
-        <form @submit.prevent="submit">
+        <div class="mb-5">
+            <h2 class="text-xl font-bold text-slate-900 dark:text-white font-heading">Criar Nova Conta</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Cadastre-se como professor para solicitar reservas de chaves</p>
+        </div>
+
+        <form @submit.prevent="submit" class="space-y-4">
             <div>
-                <InputLabel for="name" value="Name" />
-
+                <label for="name" class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5 flex items-center">
+                    <User class="w-3.5 h-3.5 mr-1 text-brand-600 dark:text-brand-400" />
+                    Nome Completo
+                </label>
                 <TextInput
                     id="name"
                     type="text"
-                    class="mt-1 block w-full"
+                    class="w-full"
                     v-model="form.name"
                     required
                     autofocus
                     autocomplete="name"
+                    placeholder="Ex: Prof. Carlos Eduardo"
                 />
-
-                <InputError class="mt-2" :message="form.errors.name" />
+                <InputError class="mt-1.5" :message="form.errors.name" />
             </div>
 
-            <div class="mt-4">
-                <InputLabel for="email" value="Email" />
-
+            <div>
+                <label for="email" class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5 flex items-center">
+                    <Mail class="w-3.5 h-3.5 mr-1 text-brand-600 dark:text-brand-400" />
+                    Email Institucional
+                </label>
                 <TextInput
                     id="email"
                     type="email"
-                    class="mt-1 block w-full"
+                    class="w-full"
                     v-model="form.email"
                     required
                     autocomplete="username"
+                    placeholder="seu.email@escola.edu.br"
                 />
-
-                <InputError class="mt-2" :message="form.errors.email" />
+                <InputError class="mt-1.5" :message="form.errors.email" />
             </div>
 
-            <div class="mt-4">
-                <InputLabel for="password" value="Password" />
+            <div>
+                <label for="phone" class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5 flex items-center">
+                    <Phone class="w-3.5 h-3.5 mr-1 text-brand-600 dark:text-brand-400" />
+                    Telefone / WhatsApp (Opcional)
+                </label>
+                <TextInput
+                    id="phone"
+                    type="tel"
+                    class="w-full"
+                    v-model="form.phone"
+                    placeholder="(11) 98765-4321"
+                />
+                <InputError class="mt-1.5" :message="form.errors.phone" />
+            </div>
 
+            <div>
+                <label for="password" class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5 flex items-center">
+                    <Lock class="w-3.5 h-3.5 mr-1 text-brand-600 dark:text-brand-400" />
+                    Senha
+                </label>
                 <TextInput
                     id="password"
                     type="password"
-                    class="mt-1 block w-full"
+                    class="w-full"
                     v-model="form.password"
                     required
                     autocomplete="new-password"
+                    placeholder="••••••••"
                 />
-
-                <InputError class="mt-2" :message="form.errors.password" />
+                <InputError class="mt-1.5" :message="form.errors.password" />
             </div>
 
-            <div class="mt-4">
-                <InputLabel
-                    for="password_confirmation"
-                    value="Confirm Password"
-                />
-
+            <div>
+                <label for="password_confirmation" class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5 flex items-center">
+                    <Lock class="w-3.5 h-3.5 mr-1 text-brand-600 dark:text-brand-400" />
+                    Confirmar Senha
+                </label>
                 <TextInput
                     id="password_confirmation"
                     type="password"
-                    class="mt-1 block w-full"
+                    class="w-full"
                     v-model="form.password_confirmation"
                     required
                     autocomplete="new-password"
+                    placeholder="••••••••"
                 />
-
                 <InputError
-                    class="mt-2"
+                    class="mt-1.5"
                     :message="form.errors.password_confirmation"
                 />
             </div>
 
-            <div class="mt-4 flex items-center justify-end">
+            <div class="pt-2 flex items-center justify-between">
                 <Link
                     :href="route('login')"
-                    class="rounded-md text-sm text-gray-600 underline hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 dark:text-gray-400 dark:hover:text-gray-100 dark:focus:ring-offset-gray-800"
+                    class="text-xs text-brand-600 dark:text-brand-400 hover:underline font-semibold"
                 >
-                    Already registered?
+                    Já possui conta? Entrar
                 </Link>
 
                 <PrimaryButton
-                    class="ms-4"
                     :class="{ 'opacity-25': form.processing }"
                     :disabled="form.processing"
                 >
-                    Register
+                    Cadastrar
                 </PrimaryButton>
             </div>
         </form>
